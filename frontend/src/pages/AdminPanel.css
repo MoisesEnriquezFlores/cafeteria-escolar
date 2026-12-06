@@ -1,0 +1,317 @@
+.admin-container {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.admin-carga {
+  color: var(--muted);
+  text-align: center;
+  margin: 3rem 0;
+}
+
+/* Encabezado */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.admin-header h2 {
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+.admin-header p {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.admin-header strong {
+  color: var(--text);
+}
+
+/* Resumen */
+.admin-resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+}
+
+.admin-stat span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.admin-stat strong {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+/* Pestañas */
+.admin-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  box-shadow: inset 0 -1px 0 var(--border);
+}
+
+.admin-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.65rem 1rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.admin-tab:hover {
+  color: var(--text);
+}
+
+.admin-tab.active {
+  color: var(--text);
+  border-bottom-color: var(--primary);
+}
+
+/* Mensajes */
+.admin-mensaje {
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.admin-mensaje.ok {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.admin-mensaje.error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+/* Formularios */
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-form-inline {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.admin-form-inline input {
+  flex: 1 1 200px;
+}
+
+.admin-form input,
+.admin-form select {
+  width: 100%;
+}
+
+.admin-form-inline input {
+  width: auto;
+}
+
+.check-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.check-field input {
+  width: auto;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Tablas */
+.tabla-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabla th {
+  text-align: left;
+  padding: 0.7rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: #fafaf9;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.tabla td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla tbody tr:hover {
+  background: #fafaf9;
+}
+
+.acciones-fila {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* Botones pequeños */
+.btn-sm {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8rem;
+}
+
+.btn-danger-outline {
+  background: var(--surface);
+  color: var(--danger);
+  border-color: #fecaca;
+}
+
+.btn-danger-outline:hover {
+  background: #fef2f2;
+}
+
+/* Estado de producto */
+.pill {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pill.activo {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.pill.inactivo {
+  background: #f5f5f4;
+  color: var(--muted);
+}
+
+/* Reportes */
+.filtro-fecha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  min-width: 160px;
+}
+
+.admin-form .filtro-fecha input {
+  flex: none;
+  width: 100%;
+}
+
+.reporte-titulo {
+  font-size: 1rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.barras {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.barra-fila {
+  display: grid;
+  grid-template-columns: 105px 1fr 90px;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.barra-etiqueta {
+  color: var(--muted);
+}
+
+.barra-pista {
+  background: #f5f5f4;
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.barra-relleno {
+  background: var(--primary);
+  height: 100%;
+  border-radius: 999px;
+}
+
+.barra-valor {
+  text-align: right;
+  font-weight: 600;
+}
+
+.reporte-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.cap {
+  text-transform: capitalize;
+}
+
+.reporte-acciones {
+  margin-left: auto;
+}
