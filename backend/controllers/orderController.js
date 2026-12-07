@@ -90,10 +90,11 @@ export const crearPedido = async (req, res) => {
       [id_pedido, metodoPagoFinal]
     );
 
-    for (const l of lineas) {
+   for (const l of lineas) {
+      const subtotal = Math.round(l.precio_unitario * l.cantidad * 100) / 100;
       await connection.query(
-        'INSERT INTO detalle_pedido (id_pedido, id_producto, cantidad, precio_unitario) VALUES (?, ?, ?, ?)',
-        [id_pedido, l.id_producto, l.cantidad, l.precio_unitario]
+        'INSERT INTO detalle_pedido (id_pedido, id_producto, cantidad, precio_unitario, subtotal) VALUES (?, ?, ?, ?, ?)',
+        [id_pedido, l.id_producto, l.cantidad, l.precio_unitario, subtotal]
       );
       await connection.query(
         'UPDATE producto SET stock = stock - ? WHERE id_producto = ?',
