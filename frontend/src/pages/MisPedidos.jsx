@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './MisPedidos.css';
+import { apiUrl } from '../api';
 
 export default function MisPedidos() {
   const navigate = useNavigate();
@@ -26,7 +27,7 @@ export default function MisPedidos() {
     }
 
     setLoading(true);
-    fetch(`http://localhost:5000/api/orders/user/${idUsuarioActual}`, {
+    fetch(apiUrl(`/api/orders/user/${idUsuarioActual}`), {
       headers: {
         'Content-Type': 'application/json',
         ...(token ? { Authorization: `Bearer ${token}` } : {})

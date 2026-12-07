@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import './Menu.css';
 import { Link, useNavigate } from 'react-router-dom';
-
+import { apiUrl } from '../api';
 
 
 export default function Menu() {
@@ -33,12 +33,11 @@ const handleLogout = () => {
     const cargarProductos = async () => {
       try {
         setLoading(true);
-        const url =
-          categoriaSeleccionada === 'Todos'
-            ? 'http://localhost:5000/api/products'
-            : `http://localhost:5000/api/products?categoria=${categoriaSeleccionada}`;
-
-        const res = await fetch(url);
+        const path =
+  categoriaSeleccionada === 'Todos'
+    ? '/api/products'
+    : `/api/products?categoria=${encodeURIComponent(categoriaSeleccionada)}`;
+const res = await fetch(apiUrl(path));
         if (!res.ok) throw new Error('Error al obtener la lista de productos.');
 
         const data = await res.json();
@@ -130,7 +129,7 @@ const modificarCantidad = (id_producto, delta) => {
   };
 
   try {
-    const res = await fetch('http://localhost:5000/api/orders', {
+    const res = await fetch(apiUrl('/api/orders'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

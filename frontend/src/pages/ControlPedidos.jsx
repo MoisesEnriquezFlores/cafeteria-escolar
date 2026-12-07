@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Cocina.css';
+import { apiUrl } from '../api';
 
 export default function Cocina() {
   const [pedidos, setPedidos] = useState([]);
@@ -23,7 +24,7 @@ export default function Cocina() {
   };
 
   const cargarPedidosCocina = useCallback(() => {
-    fetch('http://localhost:5000/api/orders/cocina', {
+    fetch(apiUrl('/api/orders/cocina'), {
       headers: {
         'Content-Type': 'application/json',
         ...(token ? { Authorization: `Bearer ${token}` } : {})
@@ -47,7 +48,7 @@ export default function Cocina() {
   }, [cargarPedidosCocina]);
 
   const cambiarEstado = (idPedido, nuevoEstado) => {
-    fetch(`http://localhost:5000/api/orders/${idPedido}/estado`, {
+    fetch(apiUrl(`/api/orders/${idPedido}/estado`), {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',

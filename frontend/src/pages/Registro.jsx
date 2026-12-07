@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './Auth.css';
+import { apiUrl } from '../api';
 
 export default function Registro() {
   const navigate = useNavigate();
@@ -27,7 +28,7 @@ export default function Registro() {
 
     try {
       setCargando(true);
-      const res = await fetch('http://localhost:5000/api/auth/register', {
+      const res = await fetch(apiUrl('/api/auth/register'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

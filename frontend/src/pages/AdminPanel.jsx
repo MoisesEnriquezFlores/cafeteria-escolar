@@ -1,8 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './AdminPanel.css';
+import { apiUrl } from '../api';
 
-const API_BASE = 'http://localhost:5000/api/admin';
+const API_BASE = apiUrl('/api/admin');
 
 const initialProductoForm = {
   id_producto: null,
