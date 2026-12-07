@@ -65,8 +65,8 @@ app.get('/api/health', (req, res) => {
 const distPath = path.resolve(__dirname, '../frontend/dist');
 app.use(express.static(distPath));
 
-// Fallback para rutas de React Router / SPA (siempre después de /api/*)
-app.get('*', (req, res) => {
+// Fallback para rutas de React Router / SPA (compatible con Express 5)
+app.get('/{*splat}', (req, res) => {
   res.sendFile(path.join(distPath, 'index.html'));
 });
 
